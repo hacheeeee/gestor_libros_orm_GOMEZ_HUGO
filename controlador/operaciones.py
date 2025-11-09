@@ -77,3 +77,42 @@ def eliminar_por_titulo(titulo: str) -> int:
         return 0
     finally:
         session.close()
+
+from modelo.libro import Libro, Categoria, SessionLocal
+
+def agregar_categoria(nombre: str) -> None:
+    """Crea una nueva categoría"""
+    session = SessionLocal()
+    try:
+        nueva = Categoria(nombre=nombre)
+        session.add(nueva)
+        session.commit()
+        print(f"Categoría agregada: {nueva}")
+    except Exception as e:
+        session.rollback()
+        print("Error al agregar la categoría:", e)
+    finally:
+        session.close()
+
+
+def listar_categorias():
+    """Lista todas las categorías existentes"""
+    session = SessionLocal()
+    try:
+        return session.query(Categoria).order_by(Categoria.id.asc()).all()
+    finally:
+        session.close()
+
+
+def buscar_libros_por_categoria(nombre_categoria: str):
+    """Muestra todos los libros de una categoría"""
+    session = SessionLocal()
+    try:
+        categoria = session.query(Categoria).filter_by(nombre=nombre_categoria).first()
+        if categoria:
+            return categoria.libros
+        else:
+            print("No existe esa categoría.")
+            return []
+    finally:
+        session.close()
