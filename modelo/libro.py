@@ -60,9 +60,24 @@ engine = create_engine(DB_URL, echo=True, future=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
 
 
-# NUEVA CLASE CATEGORIA
+# nueva clase Categoria
 
 class Categoria(Base):
+
+    """
+    Representa una categoría dentro del sistema de libros.
+
+    Crea la tabla 'categorias' en la base de datos y mantiene la relación 
+    uno a muchos con la clase Libro.
+
+    Atributos:
+        id (int): Identificador único de la categoría.
+        nombre (str): Nombre de la categoría.
+        libros (list): Lista de libros asociados a esta categoría.
+
+    Return:
+        None
+    """
     __tablename__ = "categorias"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -76,9 +91,23 @@ class Categoria(Base):
 
 
 
-# CLASE LIBRO (ya existente)
-
 class Libro(Base):
+    """
+    Representa un libro en la base de datos.
+
+    Crea la tabla 'libros' y define la relación con la clase Categoria.
+
+    Atributos:
+        id (int): Identificador único del libro.
+        titulo (str): Título del libro.
+        autor (str): Autor del libro.
+        precio (float): Precio del libro.
+        categoria_id (int): Identificador de la categoría a la que pertenece.
+        categoria (Categoria): Objeto de la categoría asociada.
+
+    Return:
+        None
+    """
     __tablename__ = "libros"
 
     id = Column(Integer, primary_key=True, autoincrement=True)

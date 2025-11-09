@@ -10,7 +10,19 @@ from sqlalchemy import select, update, delete
 from modelo.libro import Libro, SessionLocal
 
 def agregar(titulo: str, autor: str, precio: float) -> Libro:
-    """Crea un libro y confirma la transaccion"""
+    
+    """
+    Agrega un nuevo libro a la base de datos.
+
+    Arguments:
+        titulo (str): Título del libro.
+        autor (str): Autor del libro.
+        precio (float): Precio del libro.
+
+    Return:
+        Libro: El objeto Libro agregado, o None si ocurrió un error.
+    """
+
     session = SessionLocal()
     try:
         nuevo = Libro(titulo=titulo, autor=autor, precio=precio)
@@ -26,7 +38,17 @@ def agregar(titulo: str, autor: str, precio: float) -> Libro:
         session.close()
 
 def listar() -> Iterable[Libro]:
-    """Retorna todos los libros ordenados por título"""
+    
+    """
+    Retorna todos los libros registrados, ordenados por título.
+
+    Arguments:
+        None
+
+    Return:
+        Iterable[Libro]: Lista de objetos Libro.
+    """
+
     session = SessionLocal()
     try:
         stmt = select(Libro).order_by(Libro.titulo.asc())
@@ -36,9 +58,16 @@ def listar() -> Iterable[Libro]:
         session.close()
 
 def actualizar_precio(titulo: str, nuevo_precio: float) -> bool:
+    
     """
-    Actualiza el precio del primer libro con ese título .
-    Retorna True si se actualiz ó alg ún registro.
+    Actualiza el precio del primer libro que coincida con el título dado.
+
+    Arguments:
+        titulo (str): Título del libro a actualizar.
+        nuevo_precio (float): Nuevo valor del precio.
+
+    Return:
+        bool: True si el libro fue actualizado, False si no se encontró.
     """
 
     session = SessionLocal()
@@ -60,10 +89,17 @@ def actualizar_precio(titulo: str, nuevo_precio: float) -> bool:
         session.close()    
 
 def eliminar_por_titulo(titulo: str) -> int:
+    
     """
-    Elimina todos los libros con ese título.
-    Retorna la cantidad de registros eliminados.
+    Elimina todos los libros que coincidan con el título indicado.
+
+    Arguments:
+        titulo (str): Título del libro a eliminar.
+
+    Return:
+        int: Número de registros eliminados.
     """
+
     session = SessionLocal()
     try:
         stmt = delete(Libro).where(Libro.titulo == titulo)
@@ -81,7 +117,17 @@ def eliminar_por_titulo(titulo: str) -> int:
 from modelo.libro import Libro, Categoria, SessionLocal
 
 def agregar_categoria(nombre: str) -> None:
-    """Crea una nueva categoría"""
+    
+    """
+    Crea una nueva categoría en la base de datos.
+
+    Arguments:
+        nombre (str): Nombre de la categoría.
+
+    Return:
+        None
+    """
+
     session = SessionLocal()
     try:
         nueva = Categoria(nombre=nombre)
@@ -96,7 +142,17 @@ def agregar_categoria(nombre: str) -> None:
 
 
 def listar_categorias():
-    """Lista todas las categorías existentes"""
+
+    """
+    Retorna todas las categorías registradas.
+
+    Arguments:
+        None
+
+    Return:
+        Iterable[Categoria]: Lista de objetos Categoria.
+    """
+
     session = SessionLocal()
     try:
         return session.query(Categoria).order_by(Categoria.id.asc()).all()
@@ -105,7 +161,17 @@ def listar_categorias():
 
 
 def buscar_libros_por_categoria(nombre_categoria: str):
-    """Muestra todos los libros de una categoría"""
+    
+    """
+    Busca todos los libros que pertenecen a una categoría específica.
+
+    Arguments:
+        nombre_categoria (str): Nombre de la categoría.
+
+    Return:
+        Iterable[Libro]: Lista de libros dentro de esa categoría.
+    """
+    
     session = SessionLocal()
     try:
         categoria = session.query(Categoria).filter_by(nombre=nombre_categoria).first()
