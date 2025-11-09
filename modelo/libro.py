@@ -16,7 +16,8 @@ Base = declarative_base()
 # 2) Ruta de base de datos (fuera del codigo fuente)
 DATA_DIR = Path("datos")
 DATA_DIR.mkdir(exist_ok=True)
-DB_URL = f"sqlite:///{(DATA_DIR / 'libros.db').AS_POSIX()}"
+DB_URL = f"sqlite:///{(DATA_DIR / 'libros.db').as_posix()}"
+
 
 # 3) Motor de base de datos: echo=True muestra el SQL generado por el ORM
 engine = create_engine(DB_URL, echo=True, future=True)
