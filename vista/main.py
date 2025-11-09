@@ -7,13 +7,17 @@ from controlador import operaciones
 
 def mostrar_menu() -> None:
     while True:
-        print ("\n--- GESTOR DE LIBROS ( ORM ) ---")
-        print ("1. Agregar libro ")
-        print ("2. Listar todos ")
-        print ("3. Buscar por autor ")
-        print ("4. Actualizar precio por título ")
-        print ("5. Eliminar por título ")
-        print ("6. Salir ")
+        print("\n--- GESTOR DE LIBROS ( ORM ) ---")
+        print("1. Agregar libro ")
+        print("2. Listar todos ")
+        print("3. Buscar por autor ")
+        print("4. Actualizar precio por título ")
+        print("5. Eliminar por título ")
+        print("6. Agregar categoría")
+        print("7. Listar categorías")
+        print("8. Buscar libros por categoría")
+        print("9. Salir")
+
 
         op = input("Seleccione una opción: ")
 
@@ -54,8 +58,33 @@ def mostrar_menu() -> None:
             print (f"registros eliminados: {n}")
 
         elif op == "6":
-            print("Saliendo...")
+            nombre = input("Nombre de la categoría: ")
+            operaciones.agregar_categoria(nombre)
+
+        elif op == "7":
+            categorias = operaciones.listar_categorias()
+            if categorias:
+                print("\nID | Nombre")
+                print("------------")
+                for c in categorias:
+                    print(f"{c.id:<2} | {c.nombre}")
+            else:
+                print("No hay categorías registradas.")
+
+        elif op == "8":
+            nombre = input("Nombre de la categoría: ")
+            libros = operaciones.buscar_libros_por_categoria(nombre)
+            if libros:
+                print("\nLibros en esa categoría:")
+                for l in libros:
+                    print(l)
+            else:
+                print("No se encontraron libros en esa categoría.")
+
+        elif op == "9":
+            print("Saliendo del programa...")
             break
+
 
         else:
             print("Opción no válida. Intente de nuevo.")
