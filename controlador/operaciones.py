@@ -26,12 +26,12 @@ def agregar(titulo: str, autor: str, precio: float) -> Libro:
         session.close()
 
 def listar() -> Iterable[Libro]:
-    """Retorna todos los libros ordenados por id"""
+    """Retorna todos los libros ordenados por título"""
     session = SessionLocal()
     try:
-        stmt = select(Libro).where(Libro.autor == autor).order_by(Libro.titulo.asc())
+        stmt = select(Libro).order_by(Libro.titulo.asc())
         resultados = session.execute(stmt).scalars().all()
-        return session.scalars(stmt).all()
+        return resultados
     finally:
         session.close()
 

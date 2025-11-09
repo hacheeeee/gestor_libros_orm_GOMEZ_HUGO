@@ -35,7 +35,7 @@ Clase ORM que representa la tabla 'libros '.
 """
     __tablename__ = "Libros"
 
-    id  = Colum(Integer, primary_key=True, autoincrement=True)
+    id  = Column(Integer, primary_key=True, autoincrement=True)
     titulo = Column(String, nullable=False)
     autor = Column(String, nullable=False)
     precio = Column(Float, nullable=False)

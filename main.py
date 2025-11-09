@@ -20,8 +20,11 @@ def mostrar_menu() -> None:
         if op == "1":
             t = input("Título : ")
             a = input("Autor : ")
-            p = float(input("Precio : "))
-            operaciones.agregar(t , a , p)
+            try:
+                p = float(input("Precio : "))
+                operaciones.agregar(t, a, p)
+            except ValueError:
+                print("Error: el precio debe ser un número válido.")
 
         elif op == "2":
             libros = operaciones.listar()
